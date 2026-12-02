@@ -28,6 +28,7 @@
     linkedin: '<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>',
     github: '<path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/>',
     email: '<path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.85-8 5-8-5V17h16V9.85z"/>',
+    play: '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>',
     external: '<path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
     download: '<path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3zM4 18h16v2H4v-2z"/>',
     link: '<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19a4.5 4.5 0 0 1-3.2-7.7l2.5-2.5a1 1 0 1 1 1.4 1.4l-2.5 2.5a2.5 2.5 0 0 0 3.5 3.5l2.5-2.5a1 1 0 1 1 1.4 1.4l-2.5 2.5A4.5 4.5 0 0 1 8.5 19zm7-5.5a1 1 0 0 1-.7-1.7l2.5-2.5a2.5 2.5 0 0 0-3.5-3.5l-2.5 2.5a1 1 0 1 1-1.4-1.4l2.5-2.5a4.5 4.5 0 0 1 6.4 6.4l-2.5 2.5a1 1 0 0 1-.8.2z"/>'
@@ -37,13 +38,18 @@
   }
 
   /* GitHub + demo + any extra links of a project, as small buttons */
-  function projectLinks(p, cls) {
+  /* videoShot: on the Projects page, [gallery, index] of the demo video so the button opens the viewer */
+  function projectLinks(p, cls, videoShot) {
     var all = [];
+    if (p.video && p.video.src) all.push({ label: p.video.label || "Watch demo", url: p.video.src, icon: "play", shot: videoShot });
     if (p.github) all.push({ label: "GitHub", url: p.github, icon: "github" });
     if (p.demo) all.push({ label: "Live demo", url: p.demo, icon: "external" });
     list(p.links).forEach(function (l) { if (l && l.url) all.push({ label: l.label || "Link", url: l.url, icon: "link" }); });
     if (!all.length) return "";
     return '<div class="' + cls + '">' + all.map(function (l) {
+      if (l.shot) {
+        return '<button type="button" class="link-btn" data-gallery="' + l.shot[0] + '" data-shot="' + l.shot[1] + '">' + icon(l.icon) + "<span>" + esc(l.label) + "</span></button>";
+      }
       return '<a class="link-btn" href="' + esc(l.url) + '"' + ext(l.url) + ">" + icon(l.icon) + "<span>" + esc(l.label) + "</span></a>";
     }).join("") + "</div>";
   }
@@ -166,16 +172,23 @@
       /* Main image + optional extra screenshots, all viewable in the lightbox */
       var shots = [];
       if (p.image) shots.push({ src: p.image, caption: p.imageAlt || p.title });
+      var videoAt = -1;
+      if (p.video && p.video.src) {
+        videoAt = shots.length;
+        shots.push({ video: p.video.src, src: p.video.poster || p.image || "", caption: p.video.caption || p.title + " demo video" });
+      }
       list(p.screenshots).forEach(function (s) { if (s && s.src) shots.push({ src: s.src, caption: s.caption || p.title }); });
       var g = GALLERIES.push(shots) - 1;
       function shotButton(i, cls, label) {
-        return '<button type="button" class="' + cls + '" data-gallery="' + g + '" data-shot="' + i + '" aria-label="' + esc(label) + '">' +
-          '<img src="' + esc(shots[i].src) + '" alt="' + (i === 0 ? esc(shots[i].caption) : "") + '" loading="lazy" /></button>';
+        var s = shots[i];
+        return '<button type="button" class="' + cls + (s.video ? " is-video" : "") + '" data-gallery="' + g + '" data-shot="' + i + '" aria-label="' + esc(label) + '">' +
+          (s.src ? '<img src="' + esc(s.src) + '" alt="' + (i === 0 ? esc(s.caption) : "") + '" loading="lazy" />' : "") +
+          (s.video ? '<span class="play" aria-hidden="true">' + icon("play") + "</span>" : "") + "</button>";
       }
       var media = shots.length
-        ? '<div class="project-gallery"><figure class="project-media">' + shotButton(0, "shot-main", "Enlarge: " + shots[0].caption) + "</figure>" +
+        ? '<div class="project-gallery"><figure class="project-media">' + shotButton(0, "shot-main", (shots[0].video ? "Play: " : "Enlarge: ") + shots[0].caption) + "</figure>" +
           (shots.length > 1 ? '<div class="thumbs">' + shots.slice(1).map(function (s, k) {
-            return shotButton(k + 1, "thumb", "View screenshot: " + s.caption);
+            return shotButton(k + 1, "thumb", (s.video ? "Play: " : "View screenshot: ") + s.caption);
           }).join("") + "</div>" : "") + "</div>"
         : '<div class="project-media placeholder" role="img" aria-label="Screenshot coming soon">Screenshot coming soon</div>';
       return '<article class="project"><div class="project-body">' +
@@ -183,7 +196,7 @@
         (p.status ? '<span class="status">' + esc(p.status) + "</span>" : "") +
         paras(p.description) +
         (list(p.tags).length ? '<p class="project-tags">' + list(p.tags).map(esc).join(" · ") + "</p>" : "") +
-        projectLinks(p, "project-links") +
+        projectLinks(p, "project-links", videoAt >= 0 ? [g, videoAt] : null) +
         "</div>" + media + "</article>";
     }).join("") + "</div>";
   }
@@ -302,15 +315,24 @@
     dlg.innerHTML =
       '<button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>' +
       '<button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot">&#8249;</button>' +
-      '<figure><img alt="" /><figcaption></figcaption></figure>' +
+      '<figure><img alt="" /><video controls playsinline preload="metadata" hidden></video><figcaption></figcaption></figure>' +
       '<button type="button" class="lb-btn lb-next" aria-label="Next screenshot">&#8250;</button>';
     document.body.appendChild(dlg);
-    var img = dlg.querySelector("img"), cap = dlg.querySelector("figcaption");
+    var img = dlg.querySelector("img"), vid = dlg.querySelector("video"), cap = dlg.querySelector("figcaption");
     var prev = dlg.querySelector(".lb-prev"), next = dlg.querySelector(".lb-next");
     var g = 0, i = 0;
     function show() {
       var set = GALLERIES[g], s = set[i];
-      img.src = s.src;
+      vid.pause();
+      img.hidden = !!s.video;
+      vid.hidden = !s.video;
+      if (s.video) {
+        if (vid.getAttribute("src") !== s.video) { vid.src = s.video; vid.poster = s.src || ""; }
+        vid.setAttribute("aria-label", s.caption);
+        vid.play().catch(function () { /* autoplay may be blocked; the controls still work */ });
+      } else {
+        img.src = s.src;
+      }
       img.alt = s.caption;
       cap.textContent = s.caption + (set.length > 1 ? "  (" + (i + 1) + " / " + set.length + ")" : "");
       prev.hidden = next.hidden = set.length < 2;
@@ -328,7 +350,9 @@
     next.addEventListener("click", function () { step(1); });
     dlg.querySelector(".lb-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { vid.pause(); });
     dlg.addEventListener("keydown", function (e) {
+      if (e.target === vid) return; // arrow keys seek inside the video
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
     });
