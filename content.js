@@ -93,30 +93,6 @@ window.SITE = {
       links: []
     },
     {
-      title: "SmartQR Restaurant OS",
-      year: "2026",
-      status: "In development",
-      description: [
-        "A multi-tenant, cloud-style restaurant platform: many restaurants and branches on one system, each kept separate by PostgreSQL row-level security. Guests order from a table QR code with server-side pricing and live order status; staff work from a kitchen display, a waiter floor and an order board; the counter issues bills and GST invoices and takes payments, including refunds and reconciliation.",
-        "Behind that sit a double-entry ledger, inventory with recipes and purchasing, analytics with CSV/Excel reports, loyalty, marketing campaigns and staff rosters with payroll. It is a NestJS modular monolith with Prisma and two React apps, built phase by phase with integration tests and Playwright browser tests. It has not been deployed yet, and payments run against a local simulator."
-      ],
-      resumeSummary: "Building a multi-tenant restaurant platform: QR ordering, kitchen display, billing and GST invoices, payments with reconciliation, a double-entry ledger, inventory and analytics. NestJS, Prisma and PostgreSQL row-level security with two React apps; covered by integration and Playwright browser tests.",
-      tags: ["TypeScript", "NestJS", "PostgreSQL", "Prisma", "React", "Vite", "Tailwind CSS", "TanStack Query", "Zod", "Playwright", "Docker"],
-      image: "assets/projects/smartqr/dashboard.jpg",
-      imageAlt: "SmartQR owner dashboard: sales, bills, payments, order workflow and team for the day",
-      screenshots: [
-        { src: "assets/projects/smartqr/orders.jpg",          caption: "Orders across branches" },
-        { src: "assets/projects/smartqr/service-floor.jpg",   caption: "Service floor: table status and requests" },
-        { src: "assets/projects/smartqr/kitchen-display.jpg", caption: "Kitchen display" },
-        { src: "assets/projects/smartqr/payments.jpg",        caption: "Payments" },
-        { src: "assets/projects/smartqr/accounting.jpg",      caption: "Accounting: ledger overview" },
-        { src: "assets/projects/smartqr/analytics.jpg",       caption: "Analytics" }
-      ],
-      github: "",                              // source code is private
-      demo: "",
-      links: []
-    },
-    {
       title: "Smart Timetable Generator",
       year: "2026",
       status: "",
@@ -155,19 +131,19 @@ window.SITE = {
      usedIn: project titles where you used these skills (shown as evidence)       */
   skills: [
     { group: "Languages",            items: ["Python", "JavaScript", "TypeScript", "SQL", "Kotlin", "R"],
-      usedIn: ["CyberShield 360", "Restaurant OS", "SmartQR Restaurant OS", "Smart Timetable Generator", "SKILLRAACE internship"] },
-    { group: "Backend",              items: ["FastAPI", "NestJS", "Flask", "Node.js", "Express", "REST APIs", "Server-Sent Events", "JWT authentication", "OAuth", "Role-based access control"],
-      usedIn: ["CyberShield 360", "Restaurant OS", "SmartQR Restaurant OS", "Smart Timetable Generator", "Smart Classroom Attendance"] },
-    { group: "Frontend & Apps",      items: ["React", "Vite", "Tailwind CSS", "TanStack Query", "HTML", "CSS", "Progressive Web Apps", "Chrome extensions", "Android (Kotlin)"],
-      usedIn: ["CyberShield 360", "Restaurant OS", "SmartQR Restaurant OS", "Smart Classroom Attendance"] },
-    { group: "Databases",            items: ["PostgreSQL", "Row-level security (multi-tenancy)", "Prisma", "SQLite", "SQLAlchemy", "Alembic"],
-      usedIn: ["CyberShield 360", "Restaurant OS", "SmartQR Restaurant OS", "Smart Timetable Generator"] },
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator", "SKILLRAACE internship"] },
+    { group: "Backend",              items: ["FastAPI", "Flask", "Node.js", "Express", "REST APIs", "Server-Sent Events", "JWT authentication", "OAuth", "Role-based access control"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator", "Smart Classroom Attendance"] },
+    { group: "Frontend & Apps",      items: ["React", "Vite", "Tailwind CSS", "HTML", "CSS", "Progressive Web Apps", "Chrome extensions", "Android (Kotlin)"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Classroom Attendance"] },
+    { group: "Databases",            items: ["PostgreSQL", "SQLite", "SQLAlchemy", "Alembic"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator"] },
     { group: "AI, Data & Computer Vision", items: ["OpenCV", "Pandas", "NumPy", "Random Forest (R)", "face-api.js", "Tableau", "Excel", "Google Sheets"],
       usedIn: ["CyberShield 360", "Smart Classroom Attendance", "SKILLRAACE internship"] },
     { group: "Security",             items: ["Password hashing", "SSRF protection", "PII redaction", "Rate limiting", "Audit logging", "Signed installers & licences"],
       usedIn: ["CyberShield 360", "Restaurant OS"] },
-    { group: "Testing & DevOps",     items: ["pytest", "Vitest", "Playwright", "Docker", "Gunicorn", "Render", "Git", "GitHub Actions", "GitHub Pages"],
-      usedIn: ["CyberShield 360", "SmartQR Restaurant OS", "Smart Timetable Generator"] }
+    { group: "Testing & DevOps",     items: ["pytest", "Vitest", "Docker", "Gunicorn", "Render", "Git", "GitHub Actions", "GitHub Pages"],
+      usedIn: ["CyberShield 360", "Smart Timetable Generator"] }
   ],
 
   /* ---------------- Education (Skills page + Resume page) ---------------- */
