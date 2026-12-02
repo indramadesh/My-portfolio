@@ -39,23 +39,55 @@ window.SITE = {
   ],
 
   /* ---------------- Projects (Projects page + Resume page) ----------------
-     github / demo: paste a URL to show a button, or leave "" to hide it.        */
+     github / demo: paste a URL to show a button, or leave "" to hide it.
+     image: the main picture. screenshots: extra pictures shown as thumbnails.   */
   projects: [
     {
       title: "CyberShield 360",
       year: "2026",
       status: "",                              // e.g. "In progress" (leave "" for none)
       description: [
-        "A defensive cybersecurity-awareness and threat-analysis platform. It analyses suspicious URLs, messages, emails, images, QR codes and websites, and explains what happened, why it matters and what to do next, with risk and confidence reported separately and always backed by evidence.",
-        "Detection is rule- and heuristic-based. The platform runs fully offline with an SQLite database, and includes JWT authentication with role-based access, SSRF-guarded website fetching, PII redaction, rate limiting and an automated pytest suite."
+        "A defensive cybersecurity-awareness and threat-analysis platform. It checks suspicious URLs, messages, emails, images, QR codes and websites, and explains what happened, why it matters and what to do next, with risk and confidence reported separately and always backed by evidence.",
+        "It now reaches beyond the web app: a Chrome extension that checks pages as you browse and warns about risky sites, an Android companion app that can scan shared links and notifications, and optional Gmail and Outlook inbox scanning through OAuth. Detection is rule- and heuristic-based. The backend uses JWT authentication with role-based access, SSRF-guarded fetching, PII redaction and an automated pytest suite, and is deployed on Render with a PostgreSQL database."
       ],
-      resumeSummary: "Built a defensive threat-analysis platform that checks URLs, messages, emails, images, QR codes and websites, reporting risk and confidence separately with supporting evidence. Includes JWT authentication with role-based access, SSRF-guarded fetching, PII redaction and a pytest suite.",
-      tags: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "React", "TypeScript", "Tailwind CSS"],
-      image: "assets/projects/cybershield-360.jpg",
-      imageAlt: "CyberShield 360 landing page reading: Understand. Detect. Respond.",
-      github: "",                              // e.g. "https://github.com/indramadesh/CyberShield360" (leave "" to hide)
-      demo: "",                                // e.g. "https://cybershield.vercel.app" (leave "" to hide)
+      resumeSummary: "Built a threat-analysis platform that checks URLs, messages, emails, images, QR codes and websites, plus a Chrome extension, an Android companion app and Gmail/Outlook inbox scanning. Rule-based detection with evidence-backed risk scores; FastAPI backend with JWT auth, SSRF protection and a pytest suite, deployed on Render.",
+      tags: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Chrome Extension", "Kotlin (Android)", "OAuth"],
+      image: "assets/projects/cybershield-360/dashboard.jpg",
+      imageAlt: "CyberShield 360 dashboard with quick scan, recent scans and weekly stats",
+      // Extra screenshots shown as thumbnails (click to enlarge). Add or remove freely.
+      screenshots: [
+        { src: "assets/projects/cybershield-360/landing.jpg",            caption: "Landing page" },
+        { src: "assets/projects/cybershield-360/scan-result.jpg",        caption: "Scan result: a link flagged as an impersonation attempt, with evidence" },
+        { src: "assets/projects/cybershield-360/browser-protection.jpg", caption: "Browser Protection: the Chrome extension" },
+        { src: "assets/projects/cybershield-360/extension-warning.jpg",  caption: "Extension warning page for a high-risk site" }
+      ],
+      github: "https://github.com/indramadesh/CyberShield360",
+      demo: "https://cybershield360-ae6b.onrender.com",   // free hosting: the first visit can take about a minute to wake up
       links: []                                // any extra links, e.g. [{ label: "Docs", url: "https://..." }]
+    },
+    {
+      title: "Restaurant OS",
+      year: "2026",
+      status: "Private source",
+      description: [
+        "A local-first operating system for restaurants. One PC at the counter becomes the server, and every role gets its own screen on any phone, tablet or computer on the restaurant Wi-Fi. Guests order from their table by scanning a QR code; orders go straight to the kitchen display, and the counter handles billing, takeaway and delivery. It keeps working when the internet is down.",
+        "It covers GST invoices, menu and recipe-based inventory, staff duty, payroll, accounts, reports and customer feedback, with UPI payment detection from bank SMS and optional Razorpay. It is written in plain Node.js with no npm dependencies, using the built-in SQLite module and Server-Sent Events for live updates, and is secured with hashed passwords, server-side role checks, an audit log, automatic backups and signed installers and licences. It ships as a branded Windows installer for each restaurant."
+      ],
+      resumeSummary: "Built a local-first restaurant system: QR table ordering, kitchen display, billing with GST invoices, takeaway, inventory, staff and payroll, running from one PC over Wi-Fi with no internet needed. Plain Node.js with built-in SQLite and live updates; packaged as a signed Windows installer.",
+      tags: ["Node.js", "JavaScript", "SQLite", "Server-Sent Events", "PWA", "HTML", "CSS", "PowerShell"],
+      image: "assets/projects/restaurant-os/dashboard.jpg",
+      imageAlt: "Restaurant OS owner dashboard with orders, top-selling items and order types",
+      screenshots: [
+        { src: "assets/projects/restaurant-os/tables-orders.jpg",     caption: "Tables & Orders: live floor view" },
+        { src: "assets/projects/restaurant-os/kitchen-display.jpg",   caption: "Kitchen Display" },
+        { src: "assets/projects/restaurant-os/guest-qr-ordering.jpg", caption: "Guest ordering on a phone after scanning the table QR" },
+        { src: "assets/projects/restaurant-os/billing.jpg",           caption: "Billing" },
+        { src: "assets/projects/restaurant-os/takeaway.jpg",          caption: "Takeaway & Delivery" },
+        { src: "assets/projects/restaurant-os/menu.jpg",              caption: "Menu Management" }
+      ],
+      github: "",                              // source code is private
+      demo: "",
+      links: []
     },
     {
       title: "Smart Timetable Generator",
@@ -69,6 +101,7 @@ window.SITE = {
       tags: ["Python", "Flask", "PostgreSQL", "SQLite", "openpyxl", "Chart.js"],
       image: "assets/projects/timetable-generator.jpg",
       imageAlt: "A generated weekly timetable for class CSE-A, with a break after period 3 and a three-period lab block",
+      screenshots: [],
       github: "https://github.com/indramadesh/Timetable_Aplus",
       demo: "",
       links: []
@@ -84,6 +117,7 @@ window.SITE = {
       tags: ["React", "Node.js", "Express", "PostgreSQL", "face-api.js", "html5-qrcode"],
       image: "",                               // no screenshot yet: shows "Screenshot coming soon"
       imageAlt: "",
+      screenshots: [],
       github: "",
       demo: "",
       links: []
@@ -93,17 +127,19 @@ window.SITE = {
   /* ---------------- Technical skills (Skills page + Resume page) ----------------
      usedIn: project titles where you used these skills (shown as evidence)       */
   skills: [
-    { group: "Languages",          items: ["Python", "JavaScript", "TypeScript", "SQL"],
-      usedIn: ["CyberShield 360", "Smart Timetable Generator", "Smart Classroom Attendance"] },
-    { group: "Backend",            items: ["FastAPI", "Flask", "Node.js", "Express", "REST APIs", "JWT authentication", "Role-based access control"],
-      usedIn: ["CyberShield 360", "Smart Timetable Generator", "Smart Classroom Attendance"] },
-    { group: "Frontend",           items: ["React", "Vite", "Tailwind CSS", "HTML", "CSS"],
-      usedIn: ["CyberShield 360", "Smart Classroom Attendance"] },
-    { group: "Databases",          items: ["PostgreSQL", "SQLite", "SQLAlchemy", "Alembic"],
-      usedIn: ["CyberShield 360", "Smart Timetable Generator", "Smart Classroom Attendance"] },
-    { group: "AI & Computer Vision", items: ["face-api.js (in-browser face recognition)", "QR code scanning"],
-      usedIn: ["Smart Classroom Attendance"] },
-    { group: "Testing & DevOps",   items: ["pytest", "Vitest", "Docker", "Gunicorn", "Git", "GitHub Actions"],
+    { group: "Languages",            items: ["Python", "JavaScript", "TypeScript", "SQL", "Kotlin", "R"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator", "SKILLRAACE internship"] },
+    { group: "Backend",              items: ["FastAPI", "Flask", "Node.js", "Express", "REST APIs", "Server-Sent Events", "JWT authentication", "OAuth", "Role-based access control"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator", "Smart Classroom Attendance"] },
+    { group: "Frontend & Apps",      items: ["React", "Vite", "Tailwind CSS", "HTML", "CSS", "Progressive Web Apps", "Chrome extensions", "Android (Kotlin)"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Classroom Attendance"] },
+    { group: "Databases",            items: ["PostgreSQL", "SQLite", "SQLAlchemy", "Alembic"],
+      usedIn: ["CyberShield 360", "Restaurant OS", "Smart Timetable Generator"] },
+    { group: "AI, Data & Computer Vision", items: ["OpenCV", "Pandas", "NumPy", "Random Forest (R)", "face-api.js", "Tableau", "Excel", "Google Sheets"],
+      usedIn: ["CyberShield 360", "Smart Classroom Attendance", "SKILLRAACE internship"] },
+    { group: "Security",             items: ["Password hashing", "SSRF protection", "PII redaction", "Rate limiting", "Audit logging", "Signed installers & licences"],
+      usedIn: ["CyberShield 360", "Restaurant OS"] },
+    { group: "Testing & DevOps",     items: ["pytest", "Vitest", "Docker", "Gunicorn", "Render", "Git", "GitHub Actions", "GitHub Pages"],
       usedIn: ["CyberShield 360", "Smart Timetable Generator"] }
   ],
 
@@ -114,7 +150,7 @@ window.SITE = {
       institution: "Siddhartha Institute of Science and Technology",
       degree: "B.Tech in Computer Science and Engineering (AI & Data Science)",
       location: "Puttur, Andhra Pradesh",
-      details: ""                              // optional, e.g. "CGPA: 8.5 / 10" or relevant coursework
+      details: "CGPA: 8.1"                     // optional, e.g. relevant coursework
     }
   ],
 
@@ -122,11 +158,19 @@ window.SITE = {
      The section is hidden while this list is empty. Example to copy:
      { title: "Python for Everybody", issuer: "Coursera", date: "2025",
        url: "https://www.coursera.org/verify/...", description: "" },             */
-  achievements: [],
+  achievements: [
+    { title: "Machine Learning with AI Intern", issuer: "SKILLRAACE", date: "May - Jun 2026",
+      url: "",
+      description: "Two-month internship. Built a student-performance prediction prototype (Pass/Fail classification with a Random Forest in R). Certificate ID: SR26J07." },
+    { title: "Google Data Analytics", issuer: "Coursera", date: "", url: "", description: "" },
+    { title: "Full Stack Development", issuer: "SmartBridge", date: "", url: "", description: "" }
+  ],
 
   /* ---------------- Extra links (Skills page "Links" section) ----------------
      Your social links, email and resume are listed automatically.             */
   links: [
+    { label: "CyberShield 360 live demo", url: "https://cybershield360-ae6b.onrender.com" },
+    { label: "CyberShield 360 source", url: "https://github.com/indramadesh/CyberShield360" },
     { label: "Smart Timetable Generator source", url: "https://github.com/indramadesh/Timetable_Aplus" }
   ],
 

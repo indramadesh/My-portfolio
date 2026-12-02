@@ -16,6 +16,7 @@ Every page updates automatically.
 | Add a project | Copy one `{ ... }` block in `projects`, paste it, change the text |
 | Remove a project | Delete its whole `{ ... }` block, including the comma after it |
 | Add a GitHub or demo link to a project | Paste the URL into that project's `github: ""` or `demo: ""` (empty hides the button) |
+| Change a project's pictures | Set `image` to the main picture, and list extra pictures in `screenshots`: `{ src: "assets/projects/...", caption: "..." }`. Visitors can click any picture to enlarge it |
 | Add other project links | Add `{ label: "Docs", url: "..." }` to that project's `links` |
 | Add or remove skills | Edit the `items` lists in `skills`, or add a new group |
 | Add an achievement or certificate | Add a block to `achievements` (there's an example in the comments) |

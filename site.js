@@ -8,6 +8,7 @@
   var S = window.SITE;
   var P = S.profile;
   var page = document.body.getAttribute("data-page");
+  var GALLERIES = [];  // screenshot sets for the Projects page viewer
 
   /* ---------- helpers ---------- */
   function esc(value) {
@@ -126,6 +127,17 @@
     }).join("") + "</div>";
   }
 
+  function achievementsTimeline() {
+    return '<div class="timeline">' + list(S.achievements).map(function (a) {
+      return '<div class="tl-item"><p class="tl-date">' + esc(a.date) + '</p><div class="tl-body">' +
+        '<h3 class="tl-title">' + esc(a.title) + "</h3>" +
+        (a.issuer ? '<p class="tl-meta">' + esc(a.issuer) + "</p>" : "") +
+        (a.description ? "<p>" + esc(a.description) + "</p>" : "") +
+        (a.url ? '<p><a class="text-link" href="' + esc(a.url) + '"' + ext(a.url) + ">View credential</a></p>" : "") +
+        "</div></div>";
+    }).join("") + "</div>";
+  }
+
   function resume() {
     var out = '<div class="container page"><h1 class="page-title">Resume</h1>';
     if (P.resumePdf) out += '<p class="resume-actions"><a class="btn-dark" href="' + esc(P.resumePdf) + '" download>' + icon("download") + "<span>Download PDF</span></a></p>";
@@ -140,6 +152,7 @@
       }).join("") + "</div>");
     }
     if (list(S.education).length) out += section("r-education", "Education", educationTimeline());
+    if (list(S.achievements).length) out += section("r-achievements", "Internships<br />&amp; Certifications", achievementsTimeline());
     if (list(S.skills).length) {
       out += section("r-skills", "Skills<br />&amp; Expertise", '<ul class="bullet-list">' + list(S.skills).map(function (g) {
         return "<li><b>" + esc(g.group) + ":</b> " + list(g.items).map(esc).join(", ") + "</li>";
@@ -150,8 +163,20 @@
 
   function projects() {
     return '<div class="container page"><h1 class="page-title">Projects</h1>' + list(S.projects).map(function (p) {
-      var media = p.image
-        ? '<figure class="project-media"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" loading="lazy" /></figure>'
+      /* Main image + optional extra screenshots, all viewable in the lightbox */
+      var shots = [];
+      if (p.image) shots.push({ src: p.image, caption: p.imageAlt || p.title });
+      list(p.screenshots).forEach(function (s) { if (s && s.src) shots.push({ src: s.src, caption: s.caption || p.title }); });
+      var g = GALLERIES.push(shots) - 1;
+      function shotButton(i, cls, label) {
+        return '<button type="button" class="' + cls + '" data-gallery="' + g + '" data-shot="' + i + '" aria-label="' + esc(label) + '">' +
+          '<img src="' + esc(shots[i].src) + '" alt="' + (i === 0 ? esc(shots[i].caption) : "") + '" loading="lazy" /></button>';
+      }
+      var media = shots.length
+        ? '<div class="project-gallery"><figure class="project-media">' + shotButton(0, "shot-main", "Enlarge: " + shots[0].caption) + "</figure>" +
+          (shots.length > 1 ? '<div class="thumbs">' + shots.slice(1).map(function (s, k) {
+            return shotButton(k + 1, "thumb", "View screenshot: " + s.caption);
+          }).join("") + "</div>" : "") + "</div>"
         : '<div class="project-media placeholder" role="img" aria-label="Screenshot coming soon">Screenshot coming soon</div>';
       return '<article class="project"><div class="project-body">' +
         "<h2>" + esc(p.title) + "</h2>" +
@@ -179,14 +204,7 @@
     if (list(S.education).length) out += section("s-education", "Education", educationTimeline());
 
     if (list(S.achievements).length) {
-      out += section("s-achievements", "Achievements<br />&amp; Certifications", '<div class="timeline">' + list(S.achievements).map(function (a) {
-        return '<div class="tl-item"><p class="tl-date">' + esc(a.date) + '</p><div class="tl-body">' +
-          '<h3 class="tl-title">' + esc(a.title) + "</h3>" +
-          (a.issuer ? '<p class="tl-meta">' + esc(a.issuer) + "</p>" : "") +
-          (a.description ? "<p>" + esc(a.description) + "</p>" : "") +
-          (a.url ? '<p><a class="text-link" href="' + esc(a.url) + '"' + ext(a.url) + ">View credential</a></p>" : "") +
-          "</div></div>";
-      }).join("") + "</div>");
+      out += section("s-achievements", "Achievements<br />&amp; Certifications", achievementsTimeline());
     }
 
     var links = [];
@@ -274,6 +292,48 @@
     });
   }
 
+  /* ---------- screenshot viewer (Projects page) ---------- */
+  function wireLightbox() {
+    var buttons = document.querySelectorAll("[data-gallery]");
+    if (!buttons.length) return;
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", "Screenshot viewer");
+    dlg.innerHTML =
+      '<button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot">&#8249;</button>' +
+      '<figure><img alt="" /><figcaption></figcaption></figure>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next screenshot">&#8250;</button>';
+    document.body.appendChild(dlg);
+    var img = dlg.querySelector("img"), cap = dlg.querySelector("figcaption");
+    var prev = dlg.querySelector(".lb-prev"), next = dlg.querySelector(".lb-next");
+    var g = 0, i = 0;
+    function show() {
+      var set = GALLERIES[g], s = set[i];
+      img.src = s.src;
+      img.alt = s.caption;
+      cap.textContent = s.caption + (set.length > 1 ? "  (" + (i + 1) + " / " + set.length + ")" : "");
+      prev.hidden = next.hidden = set.length < 2;
+    }
+    function step(d) { var n = GALLERIES[g].length; i = (i + d + n) % n; show(); }
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener("click", function () {
+        g = +b.getAttribute("data-gallery");
+        i = +b.getAttribute("data-shot");
+        show();
+        dlg.showModal();
+      });
+    });
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    dlg.querySelector(".lb-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+  }
+
   /* ---------- render ---------- */
   var PAGES = { home: home, resume: resume, projects: projects, skills: skills, contact: contact };
   var TITLES = { home: P.name + " | " + P.role, resume: "Resume", projects: "Projects", skills: "Skills", contact: "Contact" };
@@ -283,5 +343,6 @@
   if (main && PAGES[page]) main.innerHTML = PAGES[page]();
   renderFooter();
   wireContactForm();
+  wireLightbox();
   document.title = page === "home" ? TITLES.home : TITLES[page] + " | " + P.name;
 })();
